@@ -6,5 +6,12 @@
   "directory": "./public",
   "binding": "ASSETS",
   "run_worker_first": ["/api/*"]
- }
+ },
+ "d1_databases": [
+  {
+   "binding": "DB",
+   "database_name": "eabc-demandpulse-db",
+   "database_id": "2a511aa0-a0bd-49b0-835b-b8f890afc84e"
+  }
+ ]
 }
