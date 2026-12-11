@@ -70,8 +70,9 @@ export default {
    if (match) {
     const woreda = match[1].trim(); const sku_code = match[2].toUpperCase(); const quintals = Number(match[3]);
     if (BASE.some(x=>x[0]===woreda) && quintals>0 && quintals<=100000) {
-     bookings.set(woreda,(bookings.get(woreda)||0)+quintals);
-     reply = "Galatoomi / እናመሰግናለን! Demo pre-booking recorded: "+woreda+" · "+sku_code+" · "+quintals+" Qt. This is not an official EABC order.";
+     const place=BASE.find(x=>x[0]===woreda);
+     await env.DB.prepare("INSERT INTO cooperative_bookings (id,woreda,region,sku_code,quintals,cooperative_name,language,source) VALUES (?,?,?,?,?,?,?,?)").bind(crypto.randomUUID(),woreda,place[1],sku_code,quintals,"Telegram Demo Cooperative","en","telegram").run();
+     reply = "Galatoomi / እናመሰግናለኛ! Demo pre-booking saved: "+woreda+" · "+sku_code+" · "+quintals+" Qt. This is not an official EABC order.";
     } else reply = "Invalid woreda or quantity. Please check the spelling and try again.";
    }
    if (chatId && env.TELEGRAM_BOT_TOKEN) {
