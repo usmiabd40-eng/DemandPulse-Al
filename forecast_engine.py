@@ -17,7 +17,7 @@ MODEL = ROOT / "artifacts" / "demand_model.joblib"
 REPORT = ROOT / "artifacts" / "season5_evaluation.json"
 FEATURES = ["woreda", "region", "season", "year", "sku_code",
             "rainfall_anomaly_index", "cooperative_prebook_quintals",
-            "planned_allocation_quintals", "carryover_quintals", "stockout_days"]
+            "planned_allocation_quintals"]
 CATEGORICAL = ["woreda", "region", "season", "sku_code"]
 NUMERIC = [c for c in FEATURES if c not in CATEGORICAL]
 TARGET = "actual_sales_quintals"
