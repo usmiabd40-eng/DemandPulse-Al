@@ -35,7 +35,7 @@ export default {
    const chatId = update.message?.chat?.id;
    const text = (update.message?.text || "").trim();
    let reply = "DemandPulse AI: send /book Woreda SKU QUINTALS. Example: /book Ada'a WHT-001 250";
-   const match = text.match(/^\\/(?:book|ajaja|ትዕዛዝ)\\s+(.+?)\\s+(WHT-001|WHT-002|WHT-003|MAZ-001|MAZ-002|TEF-001|FRT-001|FRT-002)\\s+(\\d+(?:\\.\\d+)?)$/i);
+   const match = text.match(/^\/(?:book|ajaja|ትዕዛዝ)\s+(.+?)\s+(WHT-001|WHT-002|WHT-003|MAZ-001|MAZ-002|TEF-001|FRT-001|FRT-002)\s+(\d+(?:\.\d+)?)$/i);
    if (match) {
     const woreda = match[1].trim(); const sku_code = match[2].toUpperCase(); const quintals = Number(match[3]);
     if (BASE.some(x=>x[0]===woreda) && quintals>0 && quintals<=100000) {
