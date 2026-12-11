@@ -28,7 +28,7 @@ function json(data, status=200) {
  return new Response(JSON.stringify(data), {status, headers:{"content-type":"application/json; charset=utf-8","access-control-allow-origin":"*"}});
 }
 async function bookingSummary(env) {
- const totalsResult=await env.DB.prepare("SELECT woreda,SUM(quintals) AS quintals FROM cooperative_bookings GROUP BY woreda").all();
+ const totalsResult=await env.DB.prepare("SELECT woreda,SUM(quintals) AS quintals FROM cooperative_bookings WHERE status <> 'REJECTED' GROUP BY woreda").all();
  const countResult=await env.DB.prepare("SELECT COUNT(*) AS count FROM cooperative_bookings").first();
  const totals={}; for(const row of (totalsResult.results||[])) totals[row.woreda]=Number(row.quintals||0);
  return {totals,count:Number(countResult?.count||0)};
@@ -93,7 +93,7 @@ export default {
    if (!env.ADMIN_API_KEY || request.headers.get("x-admin-key") !== env.ADMIN_API_KEY) return json({error:"Unauthorized: valid HQ admin key required."},401);
    const rows=await env.DB.prepare("SELECT id,woreda,region,sku_code,quintals,cooperative_name,source,status,created_at FROM cooperative_bookings ORDER BY created_at DESC").all();
    const fields=["id","woreda","region","sku_code","quintals","cooperative_name","source","status","created_at"];
-   const csv=[fields.join(","),...(rows.results||[]).map(row=>fields.map(k=>'"'+String(row[k]??"").replace(/"/g,'""')+'"').join(","))].join("\\r\\n");
+   const csv=[fields.join(","),...(rows.results||[]).map(row=>fields.map(k=>'"'+String(row[k]??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");
    return new Response(csv,{headers:{"content-type":"text/csv; charset=utf-8","content-disposition":"attachment; filename=demandpulse-bookings.csv","cache-control":"no-store"}});
   }
   if (url.pathname.startsWith("/api/bookings/") && request.method === "PATCH") {
